@@ -18,7 +18,7 @@ How to run (.py file):
 
 4. Activate the enviroment for the project 
 
-'.\.venv\Scripts\Activate.ps1'
+'.\\.venv\Scripts\Activate.ps1'
 
 5. First, install or upgrade pip (Package Installer Python)
 
