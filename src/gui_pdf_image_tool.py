@@ -148,7 +148,7 @@ class App(tk.Tk):
                 raise ValueError("Quality number must be between 1-100")
 
             #Update status
-            self.set_status("Converting PDF → images...")
+            self.set_status("Converting PDF to images...")
 
             #Performs conversion
             pdf_to_images(Path(pdf_file), Path(out_dir), fmt, dpi, q)
@@ -190,7 +190,7 @@ class App(tk.Tk):
             #Convert image(s) into PDF
             images_to_pdf(images, Path(out_pdf))
             self.set_status("Done.")
-            messagebox.showinfo("Success", "PDF created.")
+            messagebox.showinfo("Success", "PDF created")
 
         except Exception as e:
             self.set_status("Error.")
