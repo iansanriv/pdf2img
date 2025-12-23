@@ -1,8 +1,10 @@
 Hello! I've always wanted a local tool which can help me do my current daily tasks. Being a student utilizing online learning platforms (Blackboard example) I noticed the format on assignment always changes. 
 
-This application will help you convert PDF files into images (PNG, JPG, JPEG) or alternatevely. 
+This application will help you convert PDF files into images (PNG, JPG, JPEG) or alternatevely.
 
-How to run: 
+NOTE: Make sure you're using Python 3.12 or below to run this. 
+
+How to run (.py file): 
 
 1. Download the project:
 
