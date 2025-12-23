@@ -8,7 +8,7 @@ How to run (.py file):
 
 1. Download the project:
 
-2. Unzip it ang go to CMD localize the folder and type:  
+2. Unzip it and go to CMD localize the folder and type:  
 
 cd gui_pdf_image_tool 
 
