@@ -28,7 +28,7 @@ import img2pdf
 #Definition function - turns PDF into Images
 #It converts each pages of a PDF into and image and saves it into out_dir
 
-def pdf_to_images(pdf_path: Path, out_dir: Path, fmt: str, dpi: int, jpg_quality: int) -> None:
+def pdf2img(pdf_path: Path, out_dir: Path, fmt: str, dpi: int, jpg_quality: int) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     #Opens the PDF document and use DPI to divide by 72 (points per inch in PDF internally)
@@ -56,7 +56,7 @@ def pdf_to_images(pdf_path: Path, out_dir: Path, fmt: str, dpi: int, jpg_quality
 #Definition - turns images to PDF
 #It converts images into and PDF and saves it into out_pdf
 
-def images_to_pdf(image_paths: list[Path], out_pdf: Path) -> None:
+def img2pdf(image_paths: list[Path], out_pdf: Path) -> None:
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
 
     #Open  file in binary write mode and write the PDF bytes into it
@@ -151,16 +151,17 @@ class App(tk.Tk):
             self.set_status("Converting PDF to images...")
 
             #Performs conversion
-            pdf_to_images(Path(pdf_file), Path(out_dir), fmt, dpi, q)
+            pdf2img(Path(pdf_file), Path(out_dir), fmt, dpi, q)
 
             #Update status to done
             self.set_status("Done.")
             messagebox.showinfo("Success", "Image(s) exported.")
 
-        #Exception if anything fails
+        #Exception handling
         except Exception as e:
             self.set_status("Error.")
             messagebox.showerror("Error", str(e))
+
     #Image(s) to PDF file
     def run_img2pdf(self) -> None:
 
@@ -188,10 +189,11 @@ class App(tk.Tk):
             self.set_status("Building PDF from images...")
 
             #Convert image(s) into PDF
-            images_to_pdf(images, Path(out_pdf))
+            img2pdf(images, Path(out_pdf))
             self.set_status("Done.")
             messagebox.showinfo("Success", "PDF created")
 
+        #Exception handling
         except Exception as e:
             self.set_status("Error.")
             messagebox.showerror("Error", str(e))
