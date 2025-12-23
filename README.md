@@ -18,7 +18,7 @@ py -m venv .venv
 
 4. Activate the enviroment for the proyect 
 
-.\.venv\Scripts\Activate.ps1
+..\.venv\Scripts\Activate.ps1
 
 5. First, install or upgrade pip (Package Installer Python)
 
